@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULAM NI CARLING</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <ul class="container" id="selectR">
+        <li>
+            <img src="https://www.eatingwell.com/thmb/YrI10pp9V6quKr98nscc_XFQ02g=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/5147351-a7e0a28fde814b40bdcc67075e933b96.jpg" alt="">
+            <div class="content">
+                <span>
+                    <b>ADOBO MANOK</b>
+                    <h6>a filipino dish</h6>
+                    <button onclick="adoboShow()">recipe</button>
+                </span>
+            </div>
+        
+        </li>
+
+        <li>
+            <img src="https://ricelifefoodie.com/wp-content/uploads/2023/01/freshly-made-friedfilipino-lumpia-shanghai-rolls-500x500.jpg?crop=1" alt="">
+            <div class="content">
+                <span>
+                    <b>LUMPIANG LOKAN</b>
+                    <h6>filipino dish</h6>
+                    <button onclick="lumpiaShow()" class="rotate-btn">recipe</button>
+                </span>
+            </div>
+        
+        </li>
+
+        <li>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRR8gUKddJls512OuH2xt9AgUL9l3rp3Cw8VZp5f54dKqbTwj9vY_vJU6O0&s=10" alt="">
+            <div class="content">
+                <span>
+                    <b>CHICKEN NUGGETS</b>
+                    <h6>invented in united state</h6>
+                    <button onclick="nuggetShow()">recipe</button>
+                </span>
+            </div>
+        
+        </li>
+
+        <div id="lily-container">
+        <!-- Stem & Leaves -->
+        <div class="stem"></div>
+        <div class="leaf left"></div>
+        <div class="leaf right"></div>
+
+        <!-- Lily Flower Head -->
+        <div class="flower-head">
+            <!-- Center Stamens -->
+            <div class="stamen left"></div>
+            <div class="stamen center"></div>
+            <div class="stamen right"></div>
+
+            <!-- Background Petals -->
+            <div class="petal back-center"></div>
+            <div class="petal back-left"></div>
+            <div class="petal back-right"></div>
+
+                <!-- Foreground Petals -->
+            <div class="petal front-left"></div>
+            <div class="petal front-right"></div>
+            <div class="petal front-center"></div>
+        </div>
+    </div>
+    </ul>
+    
+    
+    <div id="adoboCon">
+                <h1><u>Adobo Recipe</u></h1>
+                <h2>Ingredients</h2>
+                <ul>
+                    <h4>
+                    <li>1kg of chicken thigh or drumstick</li>
+                    <li>knor cube chicken flavor</li>
+                    <li>1/3 cup of soy sauce or toyo ng girlfriend mo</li>
+                    <li>1/2 cup of vinegar or kilikili ng katabi mo</li>
+                    <li>1 head garlic</li>
+                    <li>1 onion</li>
+                    <li>1tsp of black pepper</li>
+                    <li>1 tbsp of cooking oil</li>
+                    <li>1/2 cup of water</li>
+                </h4>
+                    
+                    
+                </ul>
+                <hr>
+
+
+                <h3>Procedure</h3>
+
+                <ol>
+                    <h5>
+                    <li><i>painitin ang mantika</i></li>
+                    <li><i>igisa ang bawang at sibuyas hanggang lumabas ang aroma</i></li>
+                    <li><i>isunod na igisa ang manok</i></li>
+                    <li><i>ilagay ang toyo at pakuluan ito</i></li>
+                    <li><i>pag kakulo ay ilagay ang tubig</i></li>
+                    <li><i>pagka kulo ay ilagay ang suka at hayaan ito matuyo ng kunti</i>
+                    </li></h5>
+
+
+
+                </ol>
+                <button onclick="showSelection()">back</button>
+            </div>
+
+            <div id="piangLokan">
+                <h1><u>LUMPIANG LOKAN</u></h1>
+                <h2>Ingredients</h2>
+                <ul>
+                    <h4>
+                    <li>lokan</li>
+                    <li>1 onion</li>
+                    <li>celery</li>
+                    <li>paminta</li>
+                    <li>bitsin</li>
+                    <li>asin</li>
+                    <li>wrapper</li>
+                    <li>cooking oil</li>
+                    </h4>
+
+                </ul>
+                <hr>
+                <h3>Procedure</h3>
+
+                <ol>
+                    <h5>
+                    <li><i>ilaga ang lokan hanggang bumuka ang shell</i></li>
+                    <li><i>tanggalin sa shell ang lokan</i></li>
+                    <li><i>i grind or hiwain ng pino ang celery at sibuyas ganun din ang lokan</i></li>
+                    <li><i>matapos i grind ng celery,lokan at sibuyas mag painit ng mantika sa kawali at igisa </i></li>
+                    <li><i>habang ginigisa timplahan ito ng asin, bitsin at paminta</i></li>
+                    <li><i>matapos igisa balutin ito gamit ang wrapper</i></li>
+                    <li><i>pag tapos ng balutin pwede na itong i prito sa kumukulong mantika</i></li>
+                    </h5>
+                </ol>
+
+                <button onclick="showSelection()">back</button>
+
+            </div>
+
+            <div id="chickenNug">
+                <h1><u>CHICKEN NUGGETS</u></h1>
+                <h2>Ingredients</h2>
+
+                <ul>
+                    <h4>
+                    <li>1kg chicken breasts skinless and boneless(cut into chunk or ground)</li>
+                    <li>1tsp garlic powder</li>
+                    <li>1 tsp onion powder</li>
+                    <li>1/2 tsp paprika</li>
+                    <li>1/2 tsp salt</li>
+                    <li>1/4 tsp black pepper</li>
+                    <li>3 eggs</li>
+                    <li>1tbsp cornstarch</li>
+                    <li>1/2 cup of all purpose flour</li>
+                    <li>1 cup of bread crumb</li>
+                    </h4>
+
+                </ul>
+                <hr>
+
+                <ol>
+                    <h5>
+                    <li><b>blend: </b><i> place the chicken chunks and seasoning into a food processor. Pulse until finely miced or paced like</i></li>
+                    <li><b>Shape: </b><i> Scoop a tablespoon of a chicken mixture. mold it with oiled hands into small nuggets shape</i></li>
+                    <li><b>Coat: </b><i> dredge each shape nuggets lightly in flour, dip into the beaten egg andpress into the breadcrumbs to coat completely</i></li>
+                    <li><b>Fry: </b><i> heat inch of oil in a skillet to 350°F. Fry the nuggets im batches for 4 to 5minutes until golden brown and crispy, 
+                    ensuring the center reaches 165°F.</i></li>
+                    <li><b>Drain: </b><i> Transfer the cooked nuggets to a paper towel-lined plate before serving</i></li>
+                    </h5>
+                    
+                </ol>
+                <button onclick="showSelection()">back</button>
+            </div>
+<script src="script.js"></script>
+</body>
+</html>

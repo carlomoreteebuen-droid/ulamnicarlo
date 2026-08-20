@@ -1,0 +1,289 @@
+body {
+    background-color:rgba(228, 10, 228, 0.884) ;
+    align-items: center;
+    display: flex;
+    height: 60vh;
+    flex-direction: column;
+    justify-content: center;
+    text-emphasis: center;
+
+}
+ #lily-container {
+            position: relative;
+            width: 200px;
+            height: 300px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            position: absolute;
+            width: 8px;
+            height: 150px;
+            background: linear-gradient(to bottom, #5a9367, #3f6649);
+            border-radius: 4px;
+            bottom: 0;
+            z-index: 1;
+        }
+
+        /* Leaves on the stem */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: #5a9367;
+            border-radius: 0 100px 0 100px;
+            bottom: 50px;
+            transform-origin: left bottom;
+            transform: rotate(-20deg);
+            right: 5px;
+        }
+        .leaf.right {
+            border-radius: 100px 0 100px 0;
+            transform-origin: right bottom;
+            transform: rotate(20deg);
+            left: 5px;
+        }
+
+        /* The Flower Head Group */
+        .flower-head {
+            position: absolute;
+            bottom: 140px;
+            width: 100px;
+            height: 100px;
+            z-index: 2;
+            }
+
+        /* Base styling for all lily petals */
+        .petal {
+            position: absolute;
+            width: 35px;
+            height: 90px;
+            background: linear-gradient(to top, #e90865, #7b06e9);
+            border: 1px solid #fcddec;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            bottom: 10px;
+            left: 32px;
+            transform-origin: bottom center;
+            animation: bloom 4s ease-in-out infinite alternate;
+            box-shadow: inset 0 -10px 15px rgba(24fa, 180, 200, 0.3);
+        }
+        .stamen {
+            position: absolute;
+            width: 4px;
+            height: 45px;
+            background: #ffd700;
+            bottom: 25px;
+            left: 48px;
+            border-radius: 2px;
+            transform-origin: bottom center;
+            z-index: 3;
+        }
+        .stamen::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -2px;
+            width: 8px;
+            height: 5px;
+            background: #ffaa00;
+            border-radius: 50%;
+        }
+        .stamen.left { transform: rotate(-10deg); }
+        .stamen.right { transform: rotate(10deg); }
+
+        /* Individual petal rotations for the bloom effect */
+        .petal.back-center  { transform: rotate(0deg); animation-delay: 0s; }
+        .petal.back-left    { transform: rotate(-25deg); animation-delay: 0.1s; }
+        .petal.back-right   { transform: rotate(25deg); animation-delay: 0.1s; }
+        .petal.front-left   { transform: rotate(-50deg); background:linear-gradient(to top, #e90865, #7b06e9); opacity: 0.95; z-index: 4; }
+        .petal.front-right  { transform: rotate(50deg); background:linear-gradient(to top, #e90865, #7b06e9); opacity: 0.95; z-index: 4; }
+        .petal.front-center { transform: rotate(0deg) scaleY(0.9); bottom: 5px; z-index: 5; }
+
+        /* Keyframe Animation for Blooming */
+        @keyframes bloom {
+            0% {
+                transform: rotate(0deg) scale(0.3, 0.5);
+                transform: rotate(0deg) scale(0.3, 0.5);
+                filter: brightness(0.9);
+            }
+            40% {
+                /* Delays the opening slightly for a natural look */
+                transform: rotate(0deg) scale(0.5, 0.7);
+            }
+            100% {
+                /* Target positions defined individually above take over, 
+                   but this enables the smooth transition scale */
+            }
+        }
+
+        /* Specific blooming angles override */
+        @keyframes bloom-bl { 0% { transform: rotate(0deg) scale(0.3); } 100% { transform: rotate(-30deg); } }
+        @keyframes bloom-br { 0% { transform: rotate(0deg) scale(0.3); } 100% { transform: rotate(30deg); } }
+        @keyframes bloom-fl { 0% { transform: rotate(0deg) scale(0.3); } 100% { transform: rotate(-55deg); } }
+        @keyframes bloom-fr { 0% { transform: rotate(0deg) scale(0.3); } 100% { transform: rotate(55deg); } }
+        .petal.back-left   { animation-name: bloom-bl; }
+        .petal.back-right  { animation-name: bloom-br; }
+        .petal.front-left  { animation-name: bloom-fl; }
+        .petal.front-right { animation-name: bloom-fr; }
+
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    height: 200px;
+    gap: 16px;
+    transition: 0.6s;
+}
+
+.container li {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 80px;
+    border-radius: 10px;
+    border: 1.2px solid #eee;
+    box-shadow: 0 0 40px #440152d2;
+
+}
+.container li img{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+}
+
+.container li,
+.container li img {
+    transition: 0.3s;
+
+}
+.container li .content {
+    transition: 1.5s ease;
+}
+.container span{
+    text-align: center;
+    width: 75%;
+}
+.container h2{
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 4px;
+    margin-bottom: 3px;
+    white-space: nowrap;
+}
+.container li .content{
+    position: absolute;
+    top: 0;
+    left: 0;
+    right:0;
+    bottom:0;
+    z-index:1;
+    color:whitesmoke;
+    padding: 15px;
+    background:linear-gradient(0deg, rgb(0 0 0 / 70%) 10%, rgb(218, 133, 240) 100%);
+    opacity: 0;
+    visibility: hidden;
+    
+}
+.container:hover{
+    gap: 0;
+
+}
+.container li .content span{
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 0px;
+    translate: -50%;
+    scale: 0.85;
+    visibility: hidden;
+    opacity:0;
+
+}
+
+.container li:hover{
+    flex: 0 1 260px;
+    scale: 1.1;
+    z-index: 10;
+    opacity: 1;
+
+}
+.container li:hover .content{
+    opacity: 1;
+    visibility: visible;
+}
+.container li:hover span {
+    scale: 1;
+    opacity: 1;
+    visibility: visible;
+}
+
+#adoboCon{
+    display: none;
+    background-color: burlywood;
+    width: 450px;
+    margin-top: 15%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgb(156, 4, 202);
+
+}
+#piangLokan{
+    display: none;
+    background-color: burlywood;
+    width: 450px;
+    margin-top: 15%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgb(156, 4, 202);
+}
+#chickenNug{
+    display: none;
+    background-color: burlywood;
+    width: 450px;
+    margin-top: 15%;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 40px rgb(156, 4, 202);
+}
+li{
+    margin-left: 15px;
+    text-align: left;
+    color: rgb(1, 15, 15);
+    size: 18px;
+}
+
+h2, h3, h4, h1{
+    margin-left: 15px;
+}
+
+b{
+    color: #a200ff;
+}
+
+button{
+    background-color: rgb(120, 11, 223);
+    color: whitesmoke;
+    border: 2px solid #ff00d4;
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 18px;
+    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #ff00d4;
+    transition: background 0.3s, transform 0.1s;
+}
+
+button:hover{
+    background-color: rgb(226, 43, 43);
+    box-shadow: 0 0 40px #ff00d4;
+
+}
+button:active{
+    transform: scale(0.98);
+}
